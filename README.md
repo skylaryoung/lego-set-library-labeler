@@ -5,6 +5,8 @@ I needed a way to keep track of LEGO sets my kids got tired of and set aside.  S
 To make it even tidier I wrote this utility to generate 4"x3" (Avery 5453) color labels for the sets. 
 It fetches data from the Rebrickable API and composes a label including box art and set details.
 
+![Example of single label for set 42640](assets/img/examples/42640_label.png)
+
 Current details it fetches:
 
 * Set Number
@@ -15,6 +17,8 @@ Current details it fetches:
 * Minifig Count
 
 It will generate a multi-page PDF document with all of the labels set up for printing 2 to a page on standard label paper.
+
+![Example of multi-label PDF output](assets/img/examples/multi-label_pdf.png)
 
 ## Installation
 
