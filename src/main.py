@@ -85,15 +85,30 @@ def create_label_image(details):
     # 3. Header
     draw.text((210, 60), details['num'], (0, 0, 0), font=f_num)
     
+    # Draw the Year under the Logo
+    # The logo is 150px tall starting at Y=60, so it ends at Y=210.
+    # We'll place the year at Y=220 to give it a little breathing room.
+    year_text = str(details['year'])
+    year_w = draw.textbbox((0, 0), year_text, font=f_spec_reg)[2]
+
+    # Center it relative to the logo (Logo is 150px wide, centered at X=30 + 75 = 105)
+    # Year X = (Logo Center) - (Year Half-Width)
+    year_x = (30 + 75) - (year_w // 2)
+    draw.text((year_x, 215), year_text, (50, 50, 50), font=f_spec_reg)
+    
     # Wrapped Bold Name
     wrapped_name = get_wrapped_text(details['name'], f_name_bold, 950)
     current_y = 120
     for line in wrapped_name:
         draw.text((210, current_y), line, (0, 0, 0), font=f_name_bold)
         current_y += 65
-    
-    # 4. Divider (Dynamic based on name height)
-    divider_y = max(260, current_y + 30)
+
+    # 4. Divider Logic with "Year Floor"
+    # The logo/year area ends around 250px. 
+    # We add a 20px buffer to ensure the line never strikes the year text.
+    MIN_DIVIDER_Y = 270 
+    divider_y = max(MIN_DIVIDER_Y, current_y + 30)
+
     draw.line([(30, divider_y), (1170, divider_y)], fill=(200, 200, 200), width=2)
     
     # 5. Specifications (Bold numbers, Regular text)
